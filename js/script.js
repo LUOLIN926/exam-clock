@@ -467,19 +467,19 @@ const officialExams = {
     name: "CET-4",
     sections: cet4Sections,
     totalTime: 140 * 60,
-    examDate: "2026年6月13日上午",
+    examDate: "2026年12月12日上午",
     examTimeRange: "9:00 - 11:20",
     examStartTime: { hours: 9, minutes: 0 },
-    targetDate: "2026-06-13T09:00:00",
+    targetDate: "2026-12-12T09:00:00+08:00",
   },
   cet6: {
     name: "CET-6",
     sections: cet6Sections,
     totalTime: 145 * 60,
-    examDate: "2026年6月13日下午",
+    examDate: "2026年12月12日下午",
     examTimeRange: "15:00 - 17:25",
     examStartTime: { hours: 15, minutes: 0 },
-    targetDate: "2026-06-13T15:00:00",
+    targetDate: "2026-12-12T15:00:00+08:00",
   },
   // 高考 - 6月7日
   gaokao_yuwen: {
@@ -1115,7 +1115,9 @@ function updateExamConfig(examConfig) {
   // Calculate days left
   const targetDateStr =
     examConfig.targetDate ||
-    (examConfig.name === "CET-6" ? "2026-06-13T15:00:00" : "2026-06-13T09:00:00");
+    (examConfig.name === "CET-6"
+      ? officialExams.cet6.targetDate
+      : officialExams.cet4.targetDate);
   const targetDate = new Date(targetDateStr);
   const now = new Date();
   const diffTime = targetDate - now;
