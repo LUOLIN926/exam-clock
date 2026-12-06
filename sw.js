@@ -8,7 +8,6 @@ const ASSETS = [
   "./js/script.js",
   "./js/custom-exam.js",
   "./assets/images/favicon.png",
-  "./assets/images/ga_icon.png",
   "./assets/fonts/iconfont/iconfont.css",
   "./assets/fonts/iconfont/iconfont.ttf",
   "./assets/fonts/iconfont/iconfont.woff",
